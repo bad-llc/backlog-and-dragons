@@ -1,0 +1,12 @@
+{
+  "name": "backlog-and-dragons",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test",
+    "demo": "node deck.mjs preview example.json editions/demo"
+  }
+}

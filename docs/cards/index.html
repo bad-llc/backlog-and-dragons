@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Backlog &amp; Dragons | cards</title><style>
+ *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#242441,#0b0b14 65%);color:#fff3db;font:18px Georgia,serif;min-height:100vh;text-align:center}
+ header{padding:50px 16px 30px}small,button,select,a{font: bold 13px monospace;letter-spacing:1px;color:#edc77c}
+ h1{font-size:clamp(35px,6vw,76px);margin:14px 0;letter-spacing:-.04em}p{margin:10px auto 25px;font-style:italic}
+ main{max-width:1400px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr));padding:12px 3vw 60px;gap:32px 22px}
+ button,select{border:1px solid #756344;border-radius:8px;background:#161625;padding:12px;cursor:pointer}
+ .card{width:100%;display:block;border:0;padding:0;position:relative;background:none;box-shadow:0 16px 35px #0008;border-radius:5%;overflow:hidden}
+ article{width:100%;max-width:430px;margin:auto}img{display:block;width:100%}
+ .foil:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 38%,#7affff44,#fff7,#ff92ff55,transparent 62%) 0% 0/300% 100%;transition:background-position .85s;pointer-events:none}
+ .foil:hover:after,.foil:focus-visible:after{background-position:100% 0}
+ .reverse,.flipped .face{display:none}.flipped .reverse{display:block}
+ a{display:inline-block;margin-top:15px}summary{cursor:pointer}details{overflow-wrap:anywhere}
+ @media(prefers-reduced-motion:reduce){.foil:after{transition:none}}
+ @media print{@page{margin:8mm}body{background:white}header,a,details,.foil:after{display:none}main{display:grid;grid-template-columns:repeat(3,63mm);gap:0;padding:0}article{break-inside:avoid}.card{box-shadow:none}}
+ </style><header><small>BAD.LLC &nbsp; / &nbsp; PREVIEW &nbsp; / &nbsp; cards &nbsp; / &nbsp; 8 CARDS</small>
+ <h1>Backlog &amp; Dragons</h1><p>Your epics were always legendary. Now they have foil.</p>
+ <button id="flip">Flip all</button> <select aria-label="Filter rarity"><option value="">All rarities</option><option>Legendary</option><option>Rare</option><option>Uncommon</option><option>Common</option></select> <button onclick="print()">Print</button></header>
+ <main><article data-rarity="Legendary"><button class="card foil" aria-label="Flip The Epic That Would Not Close"><img class="face" src="QUEST-1.svg" alt="The Epic That Would Not Close Scope Creep Summon a child card from your deck each turn."><img class="reverse" src="back.svg" alt="Back"></button>
+ <a download href="QUEST-1.svg">Save QUEST-1</a></article><article data-rarity="Uncommon"><button class="card " aria-label="Flip Story Point Oracle"><img class="face" src="QUEST-2.svg" alt="Story Point Oracle Fibonacci Sight Peek at the top 3 cards. Keep one and bury the rest."><img class="reverse" src="back.svg" alt="Back"></button>
+ <a download href="QUEST-2.svg">Save QUEST-2</a></article><article data-rarity="Uncommon"><button class="card " aria-label="Flip Hourglass of Undo"><img class="face" src="QUEST-3.svg" alt="Hourglass of Undo Rollback Return a fallen ally to play with 1 HP."><img class="reverse" src="back.svg" alt="Back"></button>
+ <a download href="QUEST-3.svg">Save QUEST-3</a></article><article data-rarity="Uncommon"><button class="card " aria-label="Flip Echo of the Queue"><img class="face" src="QUEST-4.svg" alt="Echo of the Queue Echo Copy the last power played. Ignore its cost."><img class="reverse" src="back.svg" alt="Back"></button>
+ <a download href="QUEST-4.svg">Save QUEST-4</a></article><article data-rarity="Rare"><button class="card " aria-label="Flip Blocked by Legal"><img class="face" src="QUEST-5.svg" alt="Blocked by Legal Pending Review Freeze all attackers until a rival discards a card."><img class="reverse" src="back.svg" alt="Back"></button>
+ <a download href="QUEST-5.svg">Save QUEST-5</a></article><article data-rarity="Uncommon"><button class="card foil" aria-label="Flip Subtask of Infinite Regress"><img class="face" src="QUEST-6.svg" alt="Subtask of Infinite Regress Break It Down Split into two 1 HP copies when defeated."><img class="reverse" src="back.svg" alt="Back"></button>
+ <a download href="QUEST-6.svg">Save QUEST-6</a></article><article data-rarity="Rare"><button class="card " aria-label="Flip The Latency Lurker"><img class="face" src="QUEST-7.svg" alt="The Latency Lurker Timeout An enemy skips its next attack. Draw a card."><img class="reverse" src="back.svg" alt="Back"></button>
+ <a download href="QUEST-7.svg">Save QUEST-7</a></article><article data-rarity="Rare"><button class="card " aria-label="Flip Ancient Tech Debt"><img class="face" src="QUEST-8.svg" alt="Ancient Tech Debt Do Not Wake When this moves, deal 3 damage to every card."><img class="reverse" src="back.svg" alt="Back"></button>
+ <a download href="QUEST-8.svg">Save QUEST-8</a></article></main>
+ <script>const cards=[...document.querySelectorAll('.card')];for(const b of cards)b.onclick=()=>b.classList.toggle('flipped');
+ document.querySelector('#flip').onclick=()=>{const next=!cards.every(b=>b.classList.contains('flipped'));cards.forEach(b=>b.classList.toggle('flipped',next))};
+ document.querySelector('select').onchange=e=>cards.forEach(b=>b.parentNode.hidden=!!e.target.value&&b.parentNode.dataset.rarity!==e.target.value)</script></html>
