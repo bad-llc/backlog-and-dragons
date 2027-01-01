@@ -18,28 +18,32 @@ const metal = "url(#metal)";
 function text(x, y, label, size, fill, extra = "") {
   return `<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" ${extra}>${xml(label)}</text>`;
 }
-function width(s) {
+// Georgia is missing on many machines and its stand-ins are wider. These are the
+// widest advances of Gelasio (the same widths as Georgia), DejaVu Serif and Noto
+// Serif, in hundredths of an em from space to tilde. The fonts installed here
+// are never measured, so a sealed card comes out the same everywhere.
+const [regular, heavy] = [
+  "32 41 46 84 64 96 90 28 40 40 50 84 32 38 32 47 64 64 64 64 64 64 64 64 64 64 39 39 84 84 84 54 100 73 74 77 81 73 70 80 88 40 52 75 67 103 88 82 68 82 76 69 67 85 73 105 72 67 70 40 47 40 84 65 50 60 65 56 65 60 38 65 65 32 31 61 32 95 65 61 65 65 48 52 41 65 58 87 58 57 53 64 56 64 84",
+  "35 44 53 84 70 96 91 31 48 48 53 84 35 42 35 48 71 70 70 70 70 70 70 70 70 70 37 37 84 84 84 59 100 78 85 80 87 77 71 86 95 47 60 87 71 111 92 88 76 88 84 73 75 88 78 113 81 74 73 48 48 48 84 71 50 65 70 61 70 64 44 70 73 38 37 70 38 106 73 67 70 70 53 57 47 73 61 87 65 59 57 65 57 65 84",
+].map((list) => list.split(" ").map(Number));
+export function width(s, bold = false) {
+  const table = bold ? heavy : regular;
   return [...s].reduce(
-    (w, ch) =>
-      w +
-      ("iltjf'!.,:; ".includes(ch)
-        ? 0.3
-        : "WMmwQO".includes(ch)
-          ? 0.91
-          : /[A-Z]/.test(ch)
-            ? 0.72
-            : 0.55),
+    (sum, ch) => sum + (table[ch.charCodeAt(0) - 32] ?? 100) / 100,
     0,
   );
 }
-function lines(s, size, max) {
+// The first line starts with a bold lead, which is part of s.
+function lines(s, size, max, lead = "") {
   const out = [];
   let current = "";
+  let extra = width(lead, true) - width(lead);
   for (const word of s.split(/ +/)) {
     const next = current ? current + " " + word : word;
-    if (current && width(next) * size > max) {
+    if (current && (width(next) + extra) * size > max) {
       out.push(current);
       current = word;
+      extra = 0;
     } else current = next;
   }
   return [...out, current];
@@ -81,15 +85,15 @@ export function guildFront(c, image, scene) {
     c.attack == null
       ? ""
       : `<path d="M550 935H700L714 952V997L700 1011H550L535 995V952Z" fill="${ink}" stroke="${metal}" stroke-width="5"/><path d="M552 942H697L707 954V993L697 1004H552L542 993V954Z" fill="url(#bar)" stroke="#ae9266" stroke-width="1.5"/>${text(624, 989, c.attack + " / " + c.hp, 49, "#fff3d3", center + " " + bold)}`;
-  const titleSize = Math.min(46, 510 / (width(c.name) * 1.08));
+  const titleSize = Math.min(46, 540 / width(c.name, true));
   const rule = c.power + ". " + c.effect;
   let size = 33,
     ruleLines,
     quoteLines;
   const quote = '"' + c.lore + '"';
   for (; size >= 20; size--) {
-    ruleLines = lines(rule, size, 620);
-    quoteLines = lines(quote, size - 2, 615);
+    ruleLines = lines(rule, size, 628, c.power + ".");
+    quoteLines = lines(quote, size - 2, 628);
     if (
       ruleLines.length * size * 1.13 + quoteLines.length * (size - 2) * 1.12 <=
       247
@@ -156,7 +160,7 @@ export function guildFront(c, image, scene) {
  <path d="M0 -42L34 -20 36 18 0 42 -36 18 -34 -20Z" fill="url(#gem)" stroke="${light}" stroke-width="2"/>
  <path d="M-34 -20L-19 -15 0 -42 21 -15 34 -20 0 -42Z M-36 18L-19 15 0 42Z M36 18L19 15 0 42Z" fill="${light}" opacity=".65"/>
  ${text(0, 17, cost, 51, "white", center + " " + bold + ' stroke="#081421" stroke-width="3" paint-order="stroke"')}</g>
- ${text(57, 583, type, Math.min(34, 540 / (width(type) * 1.07)), "#fff3cd", bold)}
+ ${text(57, 583, type, Math.min(34, 560 / width(type, true)), "#fff3cd", bold)}
  <path d="M665 529L699 549V590L665 611 631 590V549Z" fill="${ink}" stroke="${metal}" stroke-width="3"/>
  ${crest(c, 665, 570, 1.19)}
  ${words}

@@ -20,8 +20,9 @@ node deck.mjs preview example.json editions/demo
 
 Open `editions/demo/index.html`. Click a card to flip it, filter by rarity,
 save individual SVGs, or print the visible faces. Flip all to print backs.
-Print at 100% with headers and footers off for 63 mm cards. Print a test
-page before lining up double-sided stock. Each run needs a fresh directory.
+Print at 100% with headers and footers off for 63 mm cards, nine to a page on
+A4 or US Letter. Keep the default margins. Print a test page before lining up
+double-sided stock. Each run needs a fresh directory.
 
 To skip the checkout, run it from GitHub with npx on your own export. Every
 `node deck.mjs` command below works this way too.
@@ -39,6 +40,7 @@ npx github:bad-llc/backlog-and-dragons preview my-export.json editions/mine
 | Approval | Blocked by Legal | Pending Review freezes attackers |
 
 The local rules use issue type and keywords in summaries and descriptions.
+Keywords match whole words and their usual endings.
 The issue key, type and text seed the illustration, stats and rarity roll.
 Direct children add HP. A high enough child count or critical priority raises
 the rarity floor. Epics always get legendary foil. This is a collectible set
@@ -56,8 +58,9 @@ optional.
 | Done against the odds | One rarity higher, and foil unless foil is `none` |
 
 Against the odds means finished despite being 365 days old, having three or
-more direct children, or carrying a Highest or Critical priority. Age is the
-time since the ticket was created, including any time after it was finished.
+more direct children, or carrying a Highest, Critical or Blocker priority. Age
+is the time since the ticket was created, including any time after it was
+finished.
 
 Done comes from the status category, so a column called Shipped counts. The
 status name is used only when there is no category, and to leave out work that

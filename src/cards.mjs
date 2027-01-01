@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { key } from "./jira.mjs";
 import { referenceDate, signals } from "./signals.mjs";
+import { words } from "./words.mjs";
 export const digest = (data) => createHash("sha256").update(data).digest("hex");
 function prose(node) {
   if (typeof node === "string") return node;
@@ -9,7 +10,7 @@ function prose(node) {
 // Only this vocabulary crosses the illustration boundary.
 const themes = [
   [
-    /legal|approval|signoff/,
+    words("legal, approval, signoff"),
     "Curse",
     "Blocked by Legal",
     "Pending Review",
@@ -17,7 +18,7 @@ const themes = [
     "We will circle back.",
   ],
   [
-    /duplicate|retry|replay/,
+    words("duplicat*, deduplicat*, retry, replay"),
     "Spirit",
     "Echo of the Queue",
     "Echo",
@@ -25,7 +26,7 @@ const themes = [
     "It has been filed before. It will be filed again.",
   ],
   [
-    /tech debt|legacy|refactor/,
+    words("tech debt, legacy, refactor"),
     "Wyrm",
     "Ancient Tech Debt",
     "Do Not Wake",
@@ -33,7 +34,7 @@ const themes = [
     "Written in 2011. Commented once. Temp.",
   ],
   [
-    /estimat|story point|planning/,
+    words("estimat*, story point, planning"),
     "Seer",
     "Story Point Oracle",
     "Fibonacci Sight",
@@ -41,7 +42,7 @@ const themes = [
     "It is a 5. It has always been a 13.",
   ],
   [
-    /rollback|restore|backup/,
+    words("rollback, restore, backup"),
     "Artifact",
     "Hourglass of Undo",
     "Rollback",
@@ -49,7 +50,9 @@ const themes = [
     "Time heals all wounds except schema changes.",
   ],
   [
-    /auth|login|permission|access|security/,
+    words(
+      "auth, authn, authz, oauth, authenticat*, authoriz*, authoris*, unauth*, login, permission*, access, security",
+    ),
     "Hero",
     "Keeper of the Gate",
     "Access Denied",
@@ -57,7 +60,7 @@ const themes = [
     "The password expired during the siege.",
   ],
   [
-    /timeout|slow|latency|performance/,
+    words("timeout, slow*, latency, performance"),
     "Monster",
     "The Latency Lurker",
     "Timeout",
@@ -65,7 +68,7 @@ const themes = [
     "Your call is very important to us.",
   ],
   [
-    /alert|notif|email|message/,
+    words("alert, notif*, email, message"),
     "Artifact",
     "Bell of Many Pings",
     "On Call",
@@ -73,7 +76,7 @@ const themes = [
     "It only rings at dinner.",
   ],
   [
-    /test|triage|defect/,
+    words("test, triage, defect"),
     "Hero",
     "Won't Fix, Paladin of Triage",
     "Close as Intended",
@@ -81,7 +84,7 @@ const themes = [
     "It is not a defect. It is a lifestyle.",
   ],
   [
-    /search|index|filter/,
+    words("search, searchable, index, indices, reindex, filter"),
     "Seer",
     "Archivist of Lost Things",
     "Lookup",
@@ -89,7 +92,7 @@ const themes = [
     "The second page was a myth.",
   ],
   [
-    /deploy|release|launch/,
+    words("deploy*, redeploy*, release, launch"),
     "Hero",
     "Knight of the Last Build",
     "Ship It",
@@ -184,7 +187,8 @@ export function forge({ issues }, config = {}) {
     if (names.has(name)) name = prefix + " " + name + " " + (i + 1);
     names.add(name);
     const scope = counts.get(id) || 0;
-    const hard = scope >= 3 || /highest|critical/i.test(f.priority?.name);
+    const hard =
+      scope >= 3 || /highest|critical|blocker/i.test(f.priority?.name);
     const { floor, triumph } = signals(issue, { asOf, hard, i });
     const rank =
       type === "epic"
