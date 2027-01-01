@@ -30,6 +30,12 @@ export async function jira(root, env = process.env, request = fetch) {
     "created",
     "status",
   ];
+  const pointsField = env.JIRA_POINTS_FIELD;
+  if (pointsField) {
+    if (!/^customfield_[0-9]+$/.test(pointsField))
+      throw Error("Expected a Jira custom field ID");
+    fields.push(pointsField);
+  }
   async function call(path, body) {
     const response = await request(
       JIRA_URL.replace(/\/$/, "") + "/rest/api/3/" + path,
@@ -78,5 +84,8 @@ export async function jira(root, env = process.env, request = fetch) {
       tokens.add(nextPageToken);
     } while (nextPageToken);
   }
+  if (pointsField)
+    for (const { fields } of issues)
+      fields.storyPoints = fields[pointsField] ?? null;
   return { issues };
 }
