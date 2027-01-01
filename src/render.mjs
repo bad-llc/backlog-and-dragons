@@ -1,3 +1,4 @@
+import { guildFront } from "./frame.mjs";
 import { illustration } from "./art.mjs";
 const escape = (s) =>
   String(s)
@@ -34,6 +35,7 @@ function layout(theme) {
   return { text, label, box, wrap, gold, bg };
 }
 export function front(c, config, image) {
+  if (config.frame === "guild") return guildFront(c, image);
   const { text, label, box, wrap, gold } = layout(config.front);
   const art = image
     ? `<image href="${image}" width="440" height="300" preserveAspectRatio="xMidYMid slice"/>`

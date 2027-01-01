@@ -122,6 +122,54 @@ Inspect the result and follow your team's data policy. Keep exports, private
 workflows and local settings in the ignored `.local/` directory. Use synthetic
 inputs for examples and contributions.
 
+## Play a guild deck
+
+![Three cards from one synthetic epic](docs/guild.png)
+
+Run `node deck.mjs preview example.json editions/guilds guild.example.json`
+and open the resulting index. The classic frame is still the default.
+Choose `"frame": "guild"` to connect the cards through their parent epic.
+A guild shares a name, crest and palette. Its keeper discounts the first
+other guild card you cast each turn. Read the ability and italic flavor
+line for the story's role. Quotes are original fiction.
+
+For Jira, set `JIRA_POINTS_FIELD` to your site's numeric estimate field ID
+(for example, `customfield_12345`). For offline input, put a nonnegative
+number in `fields.storyPoints`. The card face displays the estimate even
+in a redacted set. Review estimates and guild relationships before sharing.
+
+| Story points, rounded up to the next tier | Mana |
+| --- | --- |
+| 0 to 1 | 1 |
+| Up to 2 | 2 |
+| Up to 3 | 3 |
+| Up to 5 | 4 |
+| Up to 8 | 5 |
+| Above 8 | 6 |
+| Unestimated | 2 |
+
+Epic mana starts at 4. Add one per 15 points across estimated descendants
+in the input, capped at 8 mana. Each estimate counts once, including
+subtasks. If no descendants have estimates, use the epic's own points
+when present. A creature's attack is one below its mana cost (minimum 1)
+and health is one above it. Keepers get an extra point in both stats.
+Artifacts have no combat stats.
+
+### First duel
+
+Each player starts at 20 life with a 30-card deck and five cards in hand.
+Start your turn by drawing one card, increasing your mana limit by one
+(from zero, up to eight) and refilling it. Spend the number in the gem
+to cast a card. Creatures and artifacts stay on the table.
+
+Attack once per creature you controlled at the start of your turn.
+The defender may assign one different creature to block each attacker.
+Blocked pairs deal their attack to one another simultaneously.
+Unblocked attackers deal their attack to the defending player.
+Discard creatures that take damage equal to or greater than their health.
+Clear damage from survivors at the end of the turn. Lose at zero life
+or when you cannot draw. These are tabletop playtest rules.
+
 ## Seal a team edition
 
 ```sh

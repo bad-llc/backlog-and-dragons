@@ -3,6 +3,8 @@ import { join } from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
 
 export function prompt(c) {
+  if (c.guild)
+    return `Paint a ${c.kind} named ${c.name}, using ${c.power} in the realm of ${c.guild}. Show ${c.school} through the action. Use the shared guild motif of ${["blue glass and gold thread", "ruby petals and twilight", "emerald ivy", "bronze flames", "amethyst stars", "silver mist"][c.crest % 6]}. Fantasy book illustration, wide composition, no lettering.`;
   return `Fantasy illustration of a ${c.kind} called ${c.name}, wielding ${c.power}. Jewel-tone woodcut, dramatic silhouette, luminous sky, landscape 3:2, no lettering or border.`;
 }
 function required(value, name) {

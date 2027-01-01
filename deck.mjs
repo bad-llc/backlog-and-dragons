@@ -21,6 +21,7 @@ import { pathToFileURL } from "node:url";
 import { jira } from "./src/jira.mjs";
 import { linear } from "./src/linear.mjs";
 import { referenceDate } from "./src/signals.mjs";
+import { guildCards } from "./src/guild.mjs";
 import { forge, digest } from "./src/cards.mjs";
 import { front, back, gallery } from "./src/render.mjs";
 import { paint, prompt } from "./src/providers.mjs";
@@ -77,7 +78,10 @@ export async function build(mode, input, dir, settings) {
   const edition = basename(dir);
   if (!/^[a-zA-Z0-9_-]{1,64}$/.test(edition))
     throw Error("Use a simple edition name");
-  const cards = forge(input, config);
+  if (config.frame && !["classic", "guild"].includes(config.frame))
+    throw Error("Unknown frame");
+  const base = forge(input, config);
+  const cards = config.frame === "guild" ? guildCards(input, base) : base;
   const asOf = referenceDate(input, config.asOf);
   if (config.redact) {
     for (const c of cards) {

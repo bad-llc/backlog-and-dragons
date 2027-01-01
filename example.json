@@ -32,7 +32,8 @@
           "statusCategory": {
             "key": "indeterminate"
           }
-        }
+        },
+        "storyPoints": 3
       }
     },
     {
@@ -51,7 +52,8 @@
           "statusCategory": {
             "key": "done"
           }
-        }
+        },
+        "storyPoints": 5
       }
     },
     {
@@ -70,7 +72,8 @@
           "statusCategory": {
             "key": "new"
           }
-        }
+        },
+        "storyPoints": 2
       }
     },
     {
@@ -89,7 +92,8 @@
           "statusCategory": {
             "key": "new"
           }
-        }
+        },
+        "storyPoints": 8
       }
     },
     {
@@ -108,7 +112,8 @@
           "statusCategory": {
             "key": "new"
           }
-        }
+        },
+        "storyPoints": 1
       }
     },
     {
@@ -149,7 +154,8 @@
           "statusCategory": {
             "key": "new"
           }
-        }
+        },
+        "storyPoints": 5
       }
     }
   ]

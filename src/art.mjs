@@ -7,9 +7,13 @@ const palettes = [
   ["#171931", "#a14028", "#f9a539", "#fff4c6"],
 ];
 const repeat = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join("");
-export function illustration({ kind, seed, number, power }) {
+export function illustration({ kind, seed, number, power, crest }) {
   const [ink, mid, light, sun] =
-    palettes[(seed + number + (seed % 2 === 0 ? 2 : 0)) % 6];
+    palettes[
+      crest == null
+        ? (seed + number + (seed % 2 === 0 ? 2 : 0)) % 6
+        : [1, 2, 3, 0, 4, 5][crest % 6]
+    ];
   let state = seed;
   const rnd = (n) =>
     (state = (Math.imul(state, 1664525) + 1013904223) >>> 0) % n;
