@@ -21,7 +21,15 @@ export async function jira(root, env = process.env, request = fetch) {
     url.hash
   )
     throw Error("Use an HTTPS Jira base URL");
-  const fields = ["summary", "description", "issuetype", "parent", "priority"];
+  const fields = [
+    "summary",
+    "description",
+    "issuetype",
+    "parent",
+    "priority",
+    "created",
+    "status",
+  ];
   async function call(path, body) {
     const response = await request(
       JIRA_URL.replace(/\/$/, "") + "/rest/api/3/" + path,

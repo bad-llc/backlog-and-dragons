@@ -91,10 +91,10 @@
     "power": "Timeout",
     "effect": "An enemy skips its next attack. Draw a card.",
     "lore": "Your call is very important to us.",
-    "rarity": "Rare",
-    "foil": false,
-    "attack": 3,
-    "hp": 7,
+    "rarity": "Legendary",
+    "foil": true,
+    "attack": 4,
+    "hp": 9,
     "seed": 4264453143
   },
   {

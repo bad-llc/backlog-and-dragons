@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { key } from "./jira.mjs";
+import { referenceDate, signals } from "./signals.mjs";
 export const digest = (data) => createHash("sha256").update(data).digest("hex");
 function prose(node) {
   if (typeof node === "string") return node;
@@ -143,7 +144,9 @@ export function forge({ issues }, config = {}) {
     const p = fields.parent?.key;
     counts.set(p, (counts.get(p) || 0) + 1);
   }
-  return issues.map(({ key: id, fields: f }, i) => {
+  const asOf = referenceDate({ issues }, config.asOf);
+  return issues.map((issue, i) => {
+    const { key: id, fields: f } = issue;
     key(id);
     if (seen.has(id) || !f.summary?.trim())
       throw Error("Duplicate key or empty summary at " + id);
@@ -181,17 +184,23 @@ export function forge({ issues }, config = {}) {
     if (names.has(name)) name = prefix + " " + name + " " + (i + 1);
     names.add(name);
     const scope = counts.get(id) || 0;
+    const hard = scope >= 3 || /highest|critical/i.test(f.priority?.name);
+    const { floor, triumph } = signals(issue, { asOf, hard, i });
     const rank =
       type === "epic"
         ? 3
-        : Math.max(
-            scope >= 3 || /highest|critical/i.test(f.priority?.name) ? 2 : 0,
-            seed % 10 < 2 ? 2 : seed % 10 < 6 ? 1 : 0,
+        : Math.min(
+            3,
+            Math.max(
+              hard ? 2 : 0,
+              floor,
+              seed % 10 < 2 ? 2 : seed % 10 < 6 ? 1 : 0,
+            ) + (triumph ? 1 : 0),
           );
     const rarity = ["Common", "Uncommon", "Rare", "Legendary"][rank];
     const foil =
       config.foil === "all" ||
-      (config.foil !== "none" && (rank === 3 || seed % 7 === 0));
+      (config.foil !== "none" && (rank === 3 || triumph || seed % 7 === 0));
     const card = {
       id,
       number: i + 1,

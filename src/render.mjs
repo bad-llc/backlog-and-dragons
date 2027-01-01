@@ -100,7 +100,7 @@ export function back(config) {
       label(240, 611, "Verify before you brag"),
   );
 }
-export function gallery(cards, edition, sealed) {
+export function gallery(cards, edition, sealed, asOf) {
   return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
  <title>Backlog &amp; Dragons | ${escape(edition)}</title><style>
  *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#242441,#0b0b14 65%);color:#fff3db;font:18px Georgia,serif;min-height:100vh;text-align:center}
@@ -116,7 +116,7 @@ export function gallery(cards, edition, sealed) {
  a{display:inline-block;margin-top:15px}summary{cursor:pointer}details{overflow-wrap:anywhere}
  @media(prefers-reduced-motion:reduce){.foil:after{transition:none}}
  @media print{@page{margin:8mm}body{background:white}header,a,details,.foil:after{display:none}main{display:grid;grid-template-columns:repeat(3,63mm);gap:0;padding:0}article{break-inside:avoid}.card{box-shadow:none}}
- </style><header><small>BAD.LLC &nbsp; / &nbsp; ${sealed ? "SEALED LOCAL EDITION" : "PREVIEW"} &nbsp; / &nbsp; ${escape(edition)} &nbsp; / &nbsp; ${cards.length} CARDS</small>
+ </style><header><small>BAD.LLC &nbsp; / &nbsp; ${sealed ? "SEALED LOCAL EDITION" : "PREVIEW"} &nbsp; / &nbsp; ${escape(edition)} &nbsp; / &nbsp; ${cards.length} CARDS${asOf ? ` &nbsp; / &nbsp; AGES AS OF ${escape(asOf)}` : ""}</small>
  <h1>Backlog &amp; Dragons</h1><p>Your epics were always legendary. Now they have foil.</p>
  <button id="flip">Flip all</button> <select aria-label="Filter rarity"><option value="">All rarities</option><option>Legendary</option><option>Rare</option><option>Uncommon</option><option>Common</option></select> <button onclick="print()">Print</button></header>
  <main>${cards
