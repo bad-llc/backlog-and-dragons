@@ -23,6 +23,13 @@ save individual SVGs, or print the visible faces. Flip all to print backs.
 Print at 100% with headers and footers off for 63 mm cards. Print a test
 page before lining up double-sided stock. Each run needs a fresh directory.
 
+To skip the checkout, run it from GitHub with npx on your own export. Every
+`node deck.mjs` command below works this way too.
+
+```sh
+npx github:bad-llc/backlog-and-dragons preview my-export.json editions/mine
+```
+
 | Ticket | Card | Power |
 | --- | --- | --- |
 | Epic | The Epic That Would Not Close | Scope Creep summons a child |
