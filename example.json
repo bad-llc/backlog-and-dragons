@@ -1,10 +1,68 @@
-{"issues":[
-{"key":"QUEST-1","fields":{"issuetype":{"name":"Epic"},"summary":"Close the never-ending migration"}},
-{"key":"QUEST-2","fields":{"issuetype":{"name":"Story"},"summary":"Estimate the remaining migration work","parent":{"key":"QUEST-1"}}},
-{"key":"QUEST-3","fields":{"issuetype":{"name":"Task"},"summary":"Build a rollback tool","parent":{"key":"QUEST-1"}}},
-{"key":"QUEST-4","fields":{"issuetype":{"name":"Bug"},"summary":"Duplicate events after retry","parent":{"key":"QUEST-1"}}},
-{"key":"QUEST-5","fields":{"issuetype":{"name":"Story"},"summary":"Get legal signoff for launch","parent":{"key":"QUEST-1"}}},
-{"key":"QUEST-6","fields":{"issuetype":{"name":"Sub-task"},"summary":"Split the estimate into subtasks","parent":{"key":"QUEST-2"}}},
-{"key":"QUEST-7","fields":{"issuetype":{"name":"Bug"},"summary":"Timeout under load","priority":{"name":"Highest"},"parent":{"key":"QUEST-1"}}},
-{"key":"QUEST-8","fields":{"issuetype":{"name":"Task"},"summary":"Pay down legacy tech debt","parent":{"key":"QUEST-1"}}}
-]}
+{
+  "issues": [
+    {
+      "key": "QUEST-1",
+      "fields": {
+        "issuetype": { "name": "Epic" },
+        "summary": "Close the never-ending migration"
+      }
+    },
+    {
+      "key": "QUEST-2",
+      "fields": {
+        "issuetype": { "name": "Story" },
+        "summary": "Estimate the remaining migration work",
+        "parent": { "key": "QUEST-1" }
+      }
+    },
+    {
+      "key": "QUEST-3",
+      "fields": {
+        "issuetype": { "name": "Task" },
+        "summary": "Build a rollback tool",
+        "parent": { "key": "QUEST-1" }
+      }
+    },
+    {
+      "key": "QUEST-4",
+      "fields": {
+        "issuetype": { "name": "Bug" },
+        "summary": "Duplicate events after retry",
+        "parent": { "key": "QUEST-1" }
+      }
+    },
+    {
+      "key": "QUEST-5",
+      "fields": {
+        "issuetype": { "name": "Story" },
+        "summary": "Get legal signoff for launch",
+        "parent": { "key": "QUEST-1" }
+      }
+    },
+    {
+      "key": "QUEST-6",
+      "fields": {
+        "issuetype": { "name": "Sub-task" },
+        "summary": "Split the estimate into subtasks",
+        "parent": { "key": "QUEST-2" }
+      }
+    },
+    {
+      "key": "QUEST-7",
+      "fields": {
+        "issuetype": { "name": "Bug" },
+        "summary": "Timeout under load",
+        "priority": { "name": "Highest" },
+        "parent": { "key": "QUEST-1" }
+      }
+    },
+    {
+      "key": "QUEST-8",
+      "fields": {
+        "issuetype": { "name": "Task" },
+        "summary": "Pay down legacy tech debt",
+        "parent": { "key": "QUEST-1" }
+      }
+    }
+  ]
+}
