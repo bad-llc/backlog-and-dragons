@@ -5,6 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { build, check } from "../deck.mjs";
 import { forge } from "../src/cards.mjs";
+import { width } from "../src/frame.mjs";
 import { guildCards } from "../src/guild.mjs";
 import { front, gallery } from "../src/render.mjs";
 import { words } from "../src/words.mjs";
@@ -119,4 +120,57 @@ test("Blocker counts as top priority like Highest and Critical", () => {
   assert.deepEqual(ranks("Blocker"), ranks("Highest"));
   assert.deepEqual(ranks("Blocker"), ranks("Critical"));
   assert.deepEqual(ranks("Major"), ranks());
+});
+test("guild text stays on the card in fonts wider than Georgia", () => {
+  // Widths Chromium measured in DejaVu Serif, in em.
+  for (const [text, bold, measured] of [
+    ["Guild bond.", true, 6.52],
+    [" The first other card of this", false, 13.71],
+    ["Awaken.", true, 4.64],
+    [" When this falls, deal 1 damage", false, 15.92],
+    ["Magistrate of Dawnfell", true, 12.85],
+    ["Keeper of Dawnfell Crossing", true, 15.97],
+  ])
+    assert.ok(width(text, bold) >= measured, text);
+  const summaries =
+    "Estimate|Retry|Legal|Timeout|Legacy|Search|Privacy|Login|Role|Forum|Alert|Test|Audit|Risk|Scan|Backup|Page|Build|Log|Import|Customer|Data|Bug|Other".split(
+      "|",
+    );
+  // Every motif as an epic and as a story, with enough cards for long names.
+  const issues = [0, 1].flatMap((round) =>
+    summaries.flatMap((summary, i) => {
+      const epic = "QUEST-" + (1000 * (round + 1) + i);
+      return [
+        { key: epic, fields: { summary, issuetype: { name: "Epic" } } },
+        ...summaries.map((text, j) => ({
+          key: "QUEST-" + (10000 * (round + 1) + 100 * i + j),
+          fields: {
+            summary: text,
+            issuetype: { name: "Story" },
+            parent: { key: epic },
+          },
+        })),
+      ];
+    }),
+  );
+  const config = { frame: "guild" };
+  for (const card of guildCards({ issues }, forge({ issues }, config))) {
+    const svg = front(card, config);
+    const found = [
+      ...svg.matchAll(
+        /<text x="(5\d|6\d)" y="([\d.]+)" font-size="([\d.]+)"([^>]*)>(.*?)<\/text>/g,
+      ),
+    ];
+    assert.ok(found.length >= 5);
+    for (const [, x, y, size, attrs, body] of found) {
+      const [, lead = "", rest] = body
+        .replaceAll("&quot;", '"')
+        .match(/^(?:<tspan font-weight="bold">(.*?)<\/tspan>)?(.*)$/);
+      const em = width(lead, true) + width(rest, attrs.includes("bold"));
+      // The gem starts at 611, the crest at 629 and the parchment ends at 708.
+      const edge = y < 100 ? 611 : y < 600 ? 629 : 700;
+      assert.ok(Number(x) + em * size <= edge, card.name + ": " + body);
+      assert.ok(y <= 921);
+    }
+  }
 });
