@@ -1,5 +1,142 @@
 # Backlog & Dragons
 
-Your epics were always legendary. Now they have foil.
+**Your epics were always legendary. Now they have foil.**
 
-A fantasy trading card generator from bad.llc.
+Every team has an epic that has outlived two reorgs, three roadmaps and one VP.
+It deserves better than a status column. Backlog & Dragons turns Jira issues into
+fantasy trading cards. The never-ending epic summons another child every turn.
+The rollback task can bring a fallen ally back with 1 HP.
+
+![Eight fictional cards from the QUEST deck](docs/sheet.png)
+
+## Open a pack
+
+With Node.js 22 or newer, run this from the checkout. No dependencies, account
+or server required.
+
+```sh
+node deck.mjs preview example.json editions/demo
+```
+
+Open `editions/demo/index.html`. Click a card to flip it, filter by rarity,
+save individual SVGs, or print the visible faces. Flip all to print backs.
+Print at 100% with headers and footers off for 63 mm cards. Print a test
+page before lining up double-sided stock. Each run needs a fresh directory.
+
+| Ticket | Card | Power |
+| --- | --- | --- |
+| Epic | The Epic That Would Not Close | Scope Creep summons a child |
+| Story about estimates | Story Point Oracle | Fibonacci Sight looks ahead three cards |
+| Rollback task | Hourglass of Undo | Rollback revives an ally |
+| Duplicate bug | Echo of the Queue | Echo copies a power |
+| Approval | Blocked by Legal | Pending Review freezes attackers |
+
+The local rules use issue type and keywords in summaries and descriptions.
+The issue key, type and text seed the illustration, stats and rarity roll.
+Direct children add HP. A high enough child count or critical priority raises
+the rarity floor. Epics always get legendary foil. This is a collectible set
+with powers for house rules.
+
+## Bring a backlog
+
+Use a JSON object with an `issues` array like [the example](example.json).
+Each issue needs `key`, `fields.summary` and `fields.issuetype.name`. Include
+`fields.parent.key` for child counts. The file should contain just your set.
+
+For Jira Cloud, supply `JIRA_URL` (HTTPS site base URL), `JIRA_EMAIL` and
+`JIRA_TOKEN` (API token) through your secret manager. Use an account with
+read access to the intended project. The CLI reads the root, pages through
+parent searches and follows visible children down to subtasks.
+
+```sh
+node deck.mjs preview jira:QUEST-1 editions/team --redact
+```
+
+**Before sharing**, use `--redact` and choose a neutral output folder name.
+Ordinary sets contain issue keys and derived seeds. Redaction uses numbered
+IDs and position-based seeds, drops summaries and omits seeds from the card
+list. Themes, counts, priorities and custom images can still give clues.
+Inspect the result and follow your team's data policy. Keep exports, private
+workflows and local settings in the ignored `.local/` directory. Use synthetic
+inputs for examples and contributions.
+
+## Seal a team edition
+
+```sh
+node deck.mjs mint example.json editions/sprint-07 --redact
+```
+
+Keep the printed SHA-256 receipt somewhere trusted and separate from the
+folder. Share the folder intact. Before opening a received deck, replace
+RECEIPT with the saved value and verify it with your own copy of the CLI.
+
+```sh
+node deck.mjs verify editions/sprint-07 RECEIPT
+```
+
+The manifest records file hashes and an Ed25519 signature. Mint generates
+a one-use key in memory by default. For a recurring issuer, inject an Ed25519
+private PEM via `DECK_SIGNING_KEY` and pass the corresponding independently
+trusted public PEM as an extra argument after RECEIPT. For the same signer,
+edition name, input, settings, generator and offline art, the seal repeats.
+
+A swapped deck and receipt can fool someone who trusts both from the same
+source. Pin the issuer or exchange receipts separately. A seal detects edits.
+It cannot prevent copying, prove ownership or enforce global scarcity.
+No blockchain. Just SHA-256 and a little self-respect.
+
+## Art direction
+
+Pass [settings.example.json](settings.example.json) as the last positional
+argument to preview, mint or prompts. Paths resolve from the working directory.
+
+```sh
+node deck.mjs preview example.json editions/night settings.example.json
+```
+
+- Set `front` and `back` independently to `midnight`, `forest` or `parchment`.
+- Set `foil` to `auto`, `all` or `none`. Foil has a printable rim and hover sheen.
+- Set `showSummary` to true to reveal ticket summaries in the gallery. Redaction wins.
+- Set `provider` using the table. The default SVG illustrator runs offline.
+  Mint and preview each request fresh art. Network providers send a generated
+  fantasy prompt per card and may incur charges. Prompts use a fixed vocabulary,
+  with no raw ticket text or keys. ComfyUI also receives the workflow and seed.
+
+| Provider | Inputs |
+| --- | --- |
+| `svg` | Built-in illustration. No keys. |
+| `openai` | Set `model` to a GPT Image model supporting 1536x1024 and supply `OPENAI_API_KEY`. |
+| `gemini` | Set `model` to an image-capable Gemini model ID and supply `GEMINI_API_KEY`. |
+| `comfyui` | Set `workflow` to a local API-format JSON file and supply `COMFY_URL`. Optional `COMFY_TOKEN` for a bearer-auth proxy. |
+| `files` | Set `directory` to your art folder. Use one PNG per card, e.g. `QUEST-1.png` or `CARD-1.png` when redacted. |
+
+For ComfyUI export a trusted workflow in API format. Replace the positive
+prompt text value with the exact string `"__PROMPT__"` and optionally the
+sampler seed with `"__SEED__"`. Include a Save Image node. Set `output` to
+its node ID to select it when multiple nodes save images. Use a trusted local
+server or HTTPS. Keep machine-specific node graphs and paths private.
+
+```json
+{"provider":"comfyui","workflow":".local/workflow.json","output":"9"}
+```
+
+For Midjourney or a custom renderer, export prompts and bring back the images
+manually. The CLI does not automate Midjourney.
+
+```sh
+node deck.mjs prompts example.json editions/briefs --redact
+```
+
+Use the filenames in `editions/briefs/prompts.json`, save the images under
+`.local/art/`, then preview with the same input, order and redaction setting
+and this configuration.
+
+```json
+{"provider":"files","directory":".local/art"}
+```
+
+Run `npm test` for offline checks. The tests use simulated service responses.
+
+A bad.llc project. Naming, opening copy and card lore by Cassandra.
+
+Open a pack. Meet your backlog. Try not to cry on the foil.

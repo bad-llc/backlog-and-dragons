@@ -24,13 +24,15 @@ import { paint, prompt } from "./src/providers.mjs";
 const json = (x) => JSON.stringify(x, null, 2) + "\n";
 const load = async (file) => JSON.parse(await readFile(file, "utf8"));
 const usage = `node deck.mjs preview|mint|prompts example.json|jira:LAB-1 OUTPUT [settings.json] [--redact]
-node deck.mjs verify OUTPUT RECEIPT`;
+node deck.mjs verify OUTPUT RECEIPT [trusted-public.pem]`;
 
-export async function check(dir, receipt) {
+export async function check(dir, receipt, trusted) {
   const raw = await readFile(join(dir, "manifest.json"));
   if (digest(raw) !== receipt) throw Error("Receipt mismatch");
   const { edition, files, publicKey, signature } = JSON.parse(raw);
   const key = createPublicKey(publicKey);
+  if (trusted && !key.equals(createPublicKey(await readFile(trusted))))
+    throw Error("Untrusted signer");
   if (
     key.asymmetricKeyType !== "ed25519" ||
     !verify(
@@ -107,7 +109,14 @@ export async function build(mode, input, dir, settings) {
         front(card, config, await paint(card, config)),
       );
     await save("back.svg", back(config));
-    await save("cards.json", json(cards));
+    await save(
+      "cards.json",
+      json(
+        config.redact
+          ? cards.map(({ seed, ...publicCard }) => publicCard)
+          : cards,
+      ),
+    );
     await save("index.html", gallery(cards, edition, sealed));
     if (!sealed) return "Preview: " + join(dir, "index.html");
     const publicKey = createPublicKey(signingKey).export({
@@ -137,7 +146,8 @@ async function main(args) {
     (x) => x !== "--redact",
   );
   if (mode === "--help") return usage;
-  if (mode === "verify" && source && dir && !file) return check(source, dir);
+  if (mode === "verify" && source && dir && !extra.length)
+    return check(source, dir, file);
   if (
     !source ||
     !dir ||

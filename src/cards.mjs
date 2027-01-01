@@ -150,7 +150,11 @@ export function forge({ issues }, config = {}) {
     seen.add(id);
     const type = f.issuetype.name.toLowerCase();
     const text = (f.summary + " " + prose(f.description)).toLowerCase();
-    const hash = digest(JSON.stringify([id, type, text]));
+    const hash = digest(
+      config.redact
+        ? "public-card-" + (i + 1)
+        : JSON.stringify([id, type, text]),
+    );
     const seed = parseInt(hash.slice(0, 8), 16);
     const base = Object.hasOwn(defaults, type)
       ? defaults[type]
