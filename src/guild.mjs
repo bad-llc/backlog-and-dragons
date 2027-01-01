@@ -1,3 +1,4 @@
+import { words } from "./words.mjs";
 // Guild rules use only a closed fantasy vocabulary. Issue text stays in the reader.
 const realms =
   "Dawnfell Skyreach Moonwell Duskmere Briarhold Windfall Highrock Emberfall Icevale Greyhaven Stormkeep Foxglove Goldleaf Starfall Verdant Ironwood Whitecliff Thornwall".split(
@@ -10,7 +11,7 @@ const names =
 const motifs = [
   // Specific actions take precedence over broader themes.
   [
-    /estimat|story point|sizing/i,
+    words("estimat*, story point, sizing"),
     "Oracle",
     "Seer",
     "Augur",
@@ -19,7 +20,7 @@ const motifs = [
     "Five by sunset, thirteen by dawn.",
   ],
   [
-    /duplicate|replay|retry/i,
+    words("duplicat*, deduplicat*, replay, retry"),
     "Echo",
     "Spirit",
     "Echo",
@@ -28,7 +29,7 @@ const motifs = [
     "The second knock came before the first had faded.",
   ],
   [
-    /legal|signoff/i,
+    words("legal, signoff"),
     "Accord",
     "Hero",
     "Magistrate",
@@ -37,7 +38,7 @@ const motifs = [
     "The ink must dry before the fleet can sail.",
   ],
   [
-    /timeout|latency|delay/i,
+    words("timeout, latency, delay"),
     "Hour",
     "Monster",
     "Hour Eater",
@@ -46,7 +47,7 @@ const motifs = [
     "A minute passed. Then the tower was old.",
   ],
   [
-    /legacy|tech debt|refactor/i,
+    words("legacy, tech debt, refactor"),
     "Ruins",
     "Monster",
     "Sleeper",
@@ -55,7 +56,7 @@ const motifs = [
     "The foundations were never meant to wake.",
   ],
   [
-    /search|lookup|query|filter|index/i,
+    words("search, searchable, lookup, query, filter, index, indices, reindex"),
     "Archive",
     "Seer",
     "Archivist",
@@ -64,7 +65,7 @@ const motifs = [
     "Every lost thing leaves a thread.",
   ],
   [
-    /redact|privacy|masking|anonym/i,
+    words("redact*, privacy, mask, anonym*"),
     "Veil",
     "Spirit",
     "Veilweaver",
@@ -73,7 +74,7 @@ const motifs = [
     "The record kept the deed and forgot the name.",
   ],
   [
-    /identity|authentication|sign.in|login|credential/i,
+    words("identity, authenticat*, sign in, login, credential"),
     "Seal",
     "Artifact",
     "Signet",
@@ -82,7 +83,9 @@ const motifs = [
     "A name is easy to borrow. A shadow is not.",
   ],
   [
-    /role|permission|access|moderation|authoriz/i,
+    words(
+      "role, permission*, access, moderation, authoriz*, authoris*, unauthori*",
+    ),
     "Gate",
     "Hero",
     "Warden",
@@ -91,7 +94,7 @@ const motifs = [
     "The gate opens only to a voice it knows.",
   ],
   [
-    /forum|collaborat|messag|discussion|thread/i,
+    words("forum, collaborat*, message, discussion, thread"),
     "Council",
     "Seer",
     "Speaker",
@@ -100,7 +103,7 @@ const motifs = [
     "One voice spoke. A hundred answered.",
   ],
   [
-    /notif|alert|mail|check.in|alarm/i,
+    words("notif*, alert, mail*, email, check in, alarm"),
     "Beacon",
     "Artifact",
     "Bell",
@@ -109,7 +112,7 @@ const motifs = [
     "The bell knows who needs to hear it.",
   ],
   [
-    /test|validat|coverage|checklist/i,
+    words("test, validat*, coverage, checklist"),
     "Trials",
     "Hero",
     "Justiciar",
@@ -118,7 +121,7 @@ const motifs = [
     "Every oath is tested before the crossing.",
   ],
   [
-    /audit|review|approval|policy|change request/i,
+    words("audit, review, approval, policy, change request"),
     "Tribunal",
     "Seer",
     "Arbiter",
@@ -127,7 +130,7 @@ const motifs = [
     "All changes wait for the keeper of the seal.",
   ],
   [
-    /risk|vulnerab|threat|attack|incident/i,
+    words("risk, risky, vulnerab*, threat, attack, incident"),
     "Hunt",
     "Monster",
     "Hunter",
@@ -136,7 +139,7 @@ const motifs = [
     "Tracks end where the hunter takes wing.",
   ],
   [
-    /scan|monitor|detect|inspect|watch/i,
+    words("scan, monitor, detect*, inspect*, watch*"),
     "Vigil",
     "Seer",
     "Lookout",
@@ -145,7 +148,7 @@ const motifs = [
     "The night has eyes along every ridge.",
   ],
   [
-    /backup|recover|restore|rollback|failover/i,
+    words("backup, recover*, restore, rollback, failover"),
     "Haven",
     "Spirit",
     "Restorer",
@@ -154,7 +157,9 @@ const motifs = [
     "The river remembers its old course.",
   ],
   [
-    /dashboard|visual|interface|page|widget|view/i,
+    words(
+      "dashboard, visual*, interface, page, homepage, webpage, widget, view",
+    ),
     "Mirror",
     "Artifact",
     "Astrolabe",
@@ -163,7 +168,9 @@ const motifs = [
     "A whole kingdom fits in this glass.",
   ],
   [
-    /workflow|automat|pipeline|deploy|build|release/i,
+    words(
+      "workflow, automat*, pipeline, deploy*, redeploy*, build, rebuild, release",
+    ),
     "Forge",
     "Construct",
     "Artificer",
@@ -172,7 +179,9 @@ const motifs = [
     "Set the gears once. Let the forge do the rest.",
   ],
   [
-    /log|event|histor|record|report|knowledge|library|document/i,
+    words(
+      "log, changelog, event, histor*, record, report, knowledge, library, document*",
+    ),
     "Annals",
     "Spirit",
     "Chronicler",
@@ -181,7 +190,9 @@ const motifs = [
     "The ink remembers every footstep.",
   ],
   [
-    /migrat|connect|integrat|\bapi\b|sync|import|export|transfer|relay|collect/i,
+    words(
+      "migrat*, connect*, disconnect*, reconnect*, integrat*, api, sync, synchroni*, resync, import, export, transfer, relay, collect*",
+    ),
     "Crossing",
     "Construct",
     "Ferryman",
@@ -190,7 +201,7 @@ const motifs = [
     "The river runs in both directions.",
   ],
   [
-    /customer|tenant|account|user/i,
+    words("customer, tenant, account, user"),
     "Embassy",
     "Hero",
     "Envoy",
@@ -199,7 +210,7 @@ const motifs = [
     "They came as strangers and left as kin.",
   ],
   [
-    /data|schema|storage|model|database|graph/i,
+    words("data*, metadata, schema*, storage, model, graph, graphql"),
     "Vault",
     "Artifact",
     "Keystone",
@@ -208,7 +219,7 @@ const motifs = [
     "Even stone must learn what to remember.",
   ],
   [
-    /bug|error|failure|cleanup|fix/i,
+    words("bug, debug, bugfix, error, failure, cleanup, fix, hotfix"),
     "Hollow",
     "Monster",
     "Revenant",

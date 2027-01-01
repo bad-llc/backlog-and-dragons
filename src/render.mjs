@@ -1,5 +1,6 @@
 import { guildFront } from "./frame.mjs";
 import { illustration } from "./art.mjs";
+import { digest } from "./cards.mjs";
 const escape = (s) =>
   String(s)
     .replaceAll("&", "&amp;")
@@ -34,8 +35,22 @@ function layout(theme) {
  ${foil ? `<defs><linearGradient id="foil" x1="0" y1="0" x2="1" y2=".35"><stop stop-color="#e88afa"/><stop offset=".25" stop-color="#8bffff"/><stop offset=".55" stop-color="#fff29d"/><stop offset=".8" stop-color="#ff82d0"/><stop offset="1" stop-color="#93d4ff"/></linearGradient></defs><rect x="7" y="7" width="466" height="658" rx="19" fill="none" stroke="url(#foil)" stroke-width="6"/><path d="M20 320L220 72H320L80 372H20ZM300 372L460 170V250L366 372Z" fill="url(#foil)" opacity=".18"/>` : ""}</svg>`;
   return { text, label, box, wrap, gold, bg };
 }
+// Cards inlined on one page share one id namespace. The suffix is a hash of the
+// card's own drawing, so two cards can share ids only when they look the same.
+function ownIds(svg) {
+  const suffix = "-" + digest(svg).slice(0, 12);
+  return svg
+    .replace(/ id="([a-z]+)"/g, ` id="$1${suffix}"`)
+    .replace(/url\(#([a-z]+)\)/g, `url(#$1${suffix})`);
+}
 export function front(c, config, image) {
-  if (config.frame === "guild") return guildFront(c, image);
+  return ownIds(
+    config.frame === "guild"
+      ? guildFront(c, image)
+      : classicFront(c, config, image),
+  );
+}
+function classicFront(c, config, image) {
   const { text, label, box, wrap, gold } = layout(config.front);
   const art = image
     ? `<image href="${image}" width="440" height="300" preserveAspectRatio="xMidYMid slice"/>`
@@ -117,7 +132,7 @@ export function gallery(cards, edition, sealed, asOf) {
  .reverse,.flipped .face{display:none}.flipped .reverse{display:block}
  a{display:inline-block;margin-top:15px}summary{cursor:pointer}details{overflow-wrap:anywhere}
  @media(prefers-reduced-motion:reduce){.foil:after{transition:none}}
- @media print{@page{margin:8mm}body{background:white}header,a,details,.foil:after{display:none}main{display:grid;grid-template-columns:repeat(3,63mm);gap:0;padding:0}article{break-inside:avoid}.card{box-shadow:none}}
+ @media print{@page{margin:7mm}body{background:white}header,a,details,.foil:after{display:none}main{display:grid;grid-template-columns:repeat(3,63mm);gap:0;padding:0}article{break-inside:avoid}.card{box-shadow:none}}
  </style><header><small>BAD.LLC &nbsp; / &nbsp; ${sealed ? "SEALED LOCAL EDITION" : "PREVIEW"} &nbsp; / &nbsp; ${escape(edition)} &nbsp; / &nbsp; ${cards.length} CARDS${asOf ? ` &nbsp; / &nbsp; AGES AS OF ${escape(asOf)}` : ""}</small>
  <h1>Backlog &amp; Dragons</h1><p>Your epics were always legendary. Now they have foil.</p>
  <button id="flip">Flip all</button> <select aria-label="Filter rarity"><option value="">All rarities</option><option>Legendary</option><option>Rare</option><option>Uncommon</option><option>Common</option></select> <button onclick="print()">Print</button></header>
