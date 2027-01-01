@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 import {
   createPrivateKey,
   createPublicKey,
@@ -5,6 +6,7 @@ import {
   sign,
   verify,
 } from "node:crypto";
+import { realpathSync } from "node:fs";
 import {
   mkdir,
   readFile,
@@ -17,19 +19,21 @@ import {
 import { join, dirname, basename } from "node:path";
 import { pathToFileURL } from "node:url";
 import { jira } from "./src/jira.mjs";
+import { linear } from "./src/linear.mjs";
+import { referenceDate } from "./src/signals.mjs";
 import { forge, digest } from "./src/cards.mjs";
 import { front, back, gallery } from "./src/render.mjs";
 import { paint, prompt } from "./src/providers.mjs";
 
 const json = (x) => JSON.stringify(x, null, 2) + "\n";
 const load = async (file) => JSON.parse(await readFile(file, "utf8"));
-const usage = `node deck.mjs preview|mint|prompts example.json|jira:LAB-1 OUTPUT [settings.json] [--redact]
+const usage = `node deck.mjs preview|mint|prompts example.json|jira:LAB-1|linear:LAB-1 OUTPUT [settings.json] [--redact] [--as-of=YYYY-MM-DD]
 node deck.mjs verify OUTPUT RECEIPT [trusted-public.pem]`;
 
 export async function check(dir, receipt, trusted) {
   const raw = await readFile(join(dir, "manifest.json"));
   if (digest(raw) !== receipt) throw Error("Receipt mismatch");
-  const { edition, files, publicKey, signature } = JSON.parse(raw);
+  const { edition, asOf, files, publicKey, signature } = JSON.parse(raw);
   const key = createPublicKey(publicKey);
   if (trusted && !key.equals(createPublicKey(await readFile(trusted))))
     throw Error("Untrusted signer");
@@ -37,7 +41,7 @@ export async function check(dir, receipt, trusted) {
     key.asymmetricKeyType !== "ed25519" ||
     !verify(
       null,
-      Buffer.from(json({ edition, files, publicKey })),
+      Buffer.from(json({ edition, asOf, files, publicKey })),
       key,
       Buffer.from(signature, "base64"),
     )
@@ -74,6 +78,7 @@ export async function build(mode, input, dir, settings) {
   if (!/^[a-zA-Z0-9_-]{1,64}$/.test(edition))
     throw Error("Use a simple edition name");
   const cards = forge(input, config);
+  const asOf = referenceDate(input, config.asOf);
   if (config.redact) {
     for (const c of cards) {
       c.id = "CARD-" + c.number;
@@ -117,13 +122,13 @@ export async function build(mode, input, dir, settings) {
           : cards,
       ),
     );
-    await save("index.html", gallery(cards, edition, sealed));
+    await save("index.html", gallery(cards, edition, sealed, asOf));
     if (!sealed) return "Preview: " + join(dir, "index.html");
     const publicKey = createPublicKey(signingKey).export({
       type: "spki",
       format: "pem",
     });
-    const payload = { edition, files, publicKey };
+    const payload = { edition, asOf, files, publicKey };
     const signature = sign(
       null,
       Buffer.from(json(payload)),
@@ -142,8 +147,9 @@ export async function build(mode, input, dir, settings) {
 }
 async function main(args) {
   const redact = args.includes("--redact");
+  const asOf = args.find((x) => x.startsWith("--as-of="))?.slice(8);
   const [mode, source, dir, file, ...extra] = args.filter(
-    (x) => x !== "--redact",
+    (x) => x !== "--redact" && !x.startsWith("--as-of="),
   );
   if (mode === "--help") return usage;
   if (mode === "verify" && source && dir && !extra.length)
@@ -158,15 +164,19 @@ async function main(args) {
   const config = file ? await load(file) : {};
   const input = source.startsWith("jira:")
     ? await jira(source.slice(5))
-    : await load(source);
+    : source.startsWith("linear:")
+      ? await linear(source.slice(7))
+      : await load(source);
   return build(mode, input, dir, {
     ...config,
     redact: redact || config.redact,
+    asOf: asOf ?? config.asOf,
   });
 }
 if (
   process.argv[1] &&
-  import.meta.url === pathToFileURL(process.argv[1]).href
+  // npx starts the command through a symlink
+  import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href
 ) {
   main(process.argv.slice(2))
     .then(console.log)

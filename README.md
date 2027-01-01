@@ -3,8 +3,8 @@
 **Your epics were always legendary. Now they have foil.**
 
 Every team has an epic that has outlived two reorgs, three roadmaps and one VP.
-It deserves better than a status column. Backlog & Dragons turns Jira issues into
-fantasy trading cards. The never-ending epic summons another child every turn.
+It deserves better than a status column. Backlog & Dragons turns Jira and Linear issues
+into fantasy trading cards. The never-ending epic summons another child every turn.
 The rollback task can bring a fallen ally back with 1 HP.
 
 ![Eight fictional cards from the QUEST deck](docs/sheet.png)
@@ -23,6 +23,13 @@ save individual SVGs, or print the visible faces. Flip all to print backs.
 Print at 100% with headers and footers off for 63 mm cards. Print a test
 page before lining up double-sided stock. Each run needs a fresh directory.
 
+To skip the checkout, run it from GitHub with npx on your own export. Every
+`node deck.mjs` command below works this way too.
+
+```sh
+npx github:bad-llc/backlog-and-dragons preview my-export.json editions/mine
+```
+
 | Ticket | Card | Power |
 | --- | --- | --- |
 | Epic | The Epic That Would Not Close | Scope Creep summons a child |
@@ -36,6 +43,33 @@ The issue key, type and text seed the illustration, stats and rarity roll.
 Direct children add HP. A high enough child count or critical priority raises
 the rarity floor. Epics always get legendary foil. This is a collectible set
 with powers for house rules.
+
+### Age and Done
+
+Two more signals come from `fields.created` and `fields.status`. Both are
+optional.
+
+| Signal | Effect |
+| --- | --- |
+| 180 days old | At least Uncommon |
+| 365 days old | At least Rare |
+| Done against the odds | One rarity higher, and foil unless foil is `none` |
+
+Against the odds means finished despite being 365 days old, having three or
+more direct children, or carrying a Highest or Critical priority. Age is the
+time since the ticket was created, including any time after it was finished.
+
+Done comes from the status category, so a column called Shipped counts. The
+status name is used only when there is no category, and to leave out work that
+was cancelled, rejected or closed as a duplicate.
+
+Ages are measured from the newest `created` date in the deck, never from
+today, so the same input gives the same cards next year. Pick another date
+with `--as-of`. The gallery shows the date and a sealed manifest signs it.
+
+```sh
+node deck.mjs preview example.json editions/aged --as-of=2026-06-01
+```
 
 ## Bring a backlog
 
@@ -52,10 +86,38 @@ parent searches and follows visible children down to subtasks.
 node deck.mjs preview jira:QUEST-1 editions/team --redact
 ```
 
+For Linear, supply `LINEAR_API_KEY` (a personal API key) and use `linear:`
+instead. It reads the issue and every sub-issue below it, archived ones
+included, and skips sub-issues in the trash.
+
+```sh
+node deck.mjs preview linear:QUEST-1 editions/team --redact
+```
+
+Linear has no issue types, so a label picks the type. The first row that
+matches wins, ignoring case. Without one of these labels, the issue's place in
+the tree decides.
+
+| Linear issue | Card type |
+| --- | --- |
+| Label `epic` | Epic |
+| Label `bug` or `defect` | Bug |
+| Label `task` or `chore` | Task |
+| Label `story` or `feature` | Story |
+| The issue you asked for, with sub-issues | Epic |
+| The issue you asked for, without sub-issues | Story |
+| Direct sub-issue | Story |
+| Anything deeper | Sub-task |
+
+Urgent counts as Highest priority. Completed states count as Done. Canceled
+and duplicate states do not.
+
 **Before sharing**, use `--redact` and choose a neutral output folder name.
 Ordinary sets contain issue keys and derived seeds. Redaction uses numbered
 IDs and position-based seeds, drops summaries and omits seeds from the card
-list. Themes, counts, priorities and custom images can still give clues.
+list. Themes, counts, priorities, ages, Done and custom images can still give clues.
+The as-of date stays visible. By default it is the day the newest ticket was
+created, so set `--as-of` to hide that day.
 Inspect the result and follow your team's data policy. Keep exports, private
 workflows and local settings in the ignored `.local/` directory. Use synthetic
 inputs for examples and contributions.

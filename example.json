@@ -3,65 +3,153 @@
     {
       "key": "QUEST-1",
       "fields": {
-        "issuetype": { "name": "Epic" },
-        "summary": "Close the never-ending migration"
+        "issuetype": {
+          "name": "Epic"
+        },
+        "summary": "Close the never-ending migration",
+        "created": "2024-03-04T09:00:00.000+0000",
+        "status": {
+          "name": "In Progress",
+          "statusCategory": {
+            "key": "indeterminate"
+          }
+        }
       }
     },
     {
       "key": "QUEST-2",
       "fields": {
-        "issuetype": { "name": "Story" },
+        "issuetype": {
+          "name": "Story"
+        },
         "summary": "Estimate the remaining migration work",
-        "parent": { "key": "QUEST-1" }
+        "parent": {
+          "key": "QUEST-1"
+        },
+        "created": "2025-11-10T09:00:00.000+0000",
+        "status": {
+          "name": "In Progress",
+          "statusCategory": {
+            "key": "indeterminate"
+          }
+        }
       }
     },
     {
       "key": "QUEST-3",
       "fields": {
-        "issuetype": { "name": "Task" },
+        "issuetype": {
+          "name": "Task"
+        },
         "summary": "Build a rollback tool",
-        "parent": { "key": "QUEST-1" }
+        "parent": {
+          "key": "QUEST-1"
+        },
+        "created": "2025-12-01T09:00:00.000+0000",
+        "status": {
+          "name": "Done",
+          "statusCategory": {
+            "key": "done"
+          }
+        }
       }
     },
     {
       "key": "QUEST-4",
       "fields": {
-        "issuetype": { "name": "Bug" },
+        "issuetype": {
+          "name": "Bug"
+        },
         "summary": "Duplicate events after retry",
-        "parent": { "key": "QUEST-1" }
+        "parent": {
+          "key": "QUEST-1"
+        },
+        "created": "2025-05-20T09:00:00.000+0000",
+        "status": {
+          "name": "To Do",
+          "statusCategory": {
+            "key": "new"
+          }
+        }
       }
     },
     {
       "key": "QUEST-5",
       "fields": {
-        "issuetype": { "name": "Story" },
+        "issuetype": {
+          "name": "Story"
+        },
         "summary": "Get legal signoff for launch",
-        "parent": { "key": "QUEST-1" }
+        "parent": {
+          "key": "QUEST-1"
+        },
+        "created": "2025-10-06T09:00:00.000+0000",
+        "status": {
+          "name": "To Do",
+          "statusCategory": {
+            "key": "new"
+          }
+        }
       }
     },
     {
       "key": "QUEST-6",
       "fields": {
-        "issuetype": { "name": "Sub-task" },
+        "issuetype": {
+          "name": "Sub-task"
+        },
         "summary": "Split the estimate into subtasks",
-        "parent": { "key": "QUEST-2" }
+        "parent": {
+          "key": "QUEST-2"
+        },
+        "created": "2026-01-12T09:00:00.000+0000",
+        "status": {
+          "name": "To Do",
+          "statusCategory": {
+            "key": "new"
+          }
+        }
       }
     },
     {
       "key": "QUEST-7",
       "fields": {
-        "issuetype": { "name": "Bug" },
+        "issuetype": {
+          "name": "Bug"
+        },
         "summary": "Timeout under load",
-        "priority": { "name": "Highest" },
-        "parent": { "key": "QUEST-1" }
+        "priority": {
+          "name": "Highest"
+        },
+        "parent": {
+          "key": "QUEST-1"
+        },
+        "created": "2024-09-16T09:00:00.000+0000",
+        "status": {
+          "name": "Done",
+          "statusCategory": {
+            "key": "done"
+          }
+        }
       }
     },
     {
       "key": "QUEST-8",
       "fields": {
-        "issuetype": { "name": "Task" },
+        "issuetype": {
+          "name": "Task"
+        },
         "summary": "Pay down legacy tech debt",
-        "parent": { "key": "QUEST-1" }
+        "parent": {
+          "key": "QUEST-1"
+        },
+        "created": "2023-02-13T09:00:00.000+0000",
+        "status": {
+          "name": "To Do",
+          "statusCategory": {
+            "key": "new"
+          }
+        }
       }
     }
   ]
