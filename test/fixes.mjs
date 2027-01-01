@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { build, check } from "../deck.mjs";
 import { forge } from "../src/cards.mjs";
 import { width } from "../src/frame.mjs";
-import { guildCards } from "../src/guild.mjs";
+import { cost, guildCards } from "../src/guild.mjs";
 import { front, gallery } from "../src/render.mjs";
 import { words } from "../src/words.mjs";
 
@@ -173,4 +173,21 @@ test("guild text stays on the card in fonts wider than Georgia", () => {
       assert.ok(y <= 921);
     }
   }
+});
+test("fractional points show clean totals", () => {
+  const src = structuredClone(input);
+  for (const { fields } of src.issues) delete fields.storyPoints;
+  src.issues[1].fields.storyPoints = 0.1;
+  src.issues[2].fields.storyPoints = 0.2;
+  const config = { frame: "guild" };
+  const cards = guildCards(src, forge(src, config));
+  assert.deepEqual(
+    cards.slice(0, 4).map((c) => c.points),
+    [0.3, 0.1, 0.2, null],
+  );
+  assert.match(front(cards[0], config), />0\.3 SP TOTAL</);
+  // 4.35 + 10.65 must reach the 15 point tier whatever the order.
+  src.issues[1].fields.storyPoints = 4.35;
+  src.issues[2].fields.storyPoints = 10.65;
+  assert.equal(guildCards(src, forge(src, config))[0].mana, cost(15, true));
 });

@@ -251,6 +251,8 @@ export function cost(points, epic = false) {
   if (points == null) return 2;
   return [1, 2, 3, 5, 8, Infinity].findIndex((n) => points <= n) + 1;
 }
+// Two decimals at most, so 0.1 and 0.2 add up to 0.3.
+const tidy = (points) => points && Number(points.toFixed(2));
 export function guildCards(input, cards, field = "storyPoints") {
   const byKey = new Map(input.issues.map(({ key, fields }) => [key, fields]));
   const houses = new Map(),
@@ -310,7 +312,7 @@ export function guildCards(input, cards, field = "storyPoints") {
     const { guild, points } = people[i];
     const epic = isEpic(f);
     const [, school, kind, role, power, effect, lore] = motif(f);
-    const estimate = epic && guild.measured ? guild.points : points;
+    const estimate = tidy(epic && guild.measured ? guild.points : points);
     const mana = cost(estimate, epic);
     const title = epic
       ? "Keeper of " + guild.name
